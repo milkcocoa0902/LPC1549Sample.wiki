@@ -2,7 +2,7 @@
 
 LPC15xx用のサンプルプロジェクトです。  
 現在のサンプルは以下の通り  
-* GPIO  
+* GPIO(Lチカ)  
 * Timer  
 * Serial(UART)  
   
