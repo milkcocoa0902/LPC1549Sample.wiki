@@ -3,7 +3,7 @@
 LPC15xx用のサンプルプロジェクトです。  
 現在のサンプルは以下の通りになってます。
 
-* [GPIO](../GPIOライブラリ)  
+* [GPIO](GPIOライブラリ)  
 * Timer  
 * Serial(UART)  
 * PWM  
