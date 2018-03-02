@@ -2,7 +2,7 @@
 こちらは、GPIOのライブラリに関して解説するページです。
 
 ## サンプルプロジェクト  
-GPIOを使用したサンプルは https://github.com/koron0902/LPC1549Sample/tree/develop/LEDBlink です。  
+GPIOを使用したサンプルはhttps://github.com/koron0902/LPC1549Sample/tree/develop/LEDBlink です。  
 
 ## 関連ファイル  
 GPIO関連のファイルは `DigitalIO.(hpp | cpp)` です　。  
