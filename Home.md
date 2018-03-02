@@ -4,7 +4,7 @@ LPC15xx用のサンプルプロジェクトです。
 現在のサンプルは以下の通りになってます。
 
 * [GPIO](GPIOライブラリ)  
-* Timer  
+* [Timer](Timerライブラリ)  
 * Serial(UART)  
 * PWM  
 * ADC  
