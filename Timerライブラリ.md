@@ -2,7 +2,7 @@
 こちらはTimerのライブラリについて解説するページです  
 
 ## サンプルプロジェクト  
-Timerを使用したサンプルはhttps://github.com/koron0902/LPC1549Sample/tree/develop/Timer です。  
+Timerを使用したサンプルはhttps://github.com/koron0902/LPC1549Sample/tree/master/Timer です。  
 
 ## 関連ファイル  
 Timerに関連するファイルは`Timer.(hpp | cpp)`と`type.(hpp | cpp)`です。  
