@@ -2,7 +2,7 @@
 こちらはSerial通信のライブラリに関して解説するページです。特にUARTに関するライブラリです。
 
 ## サンプルプロジェクト  
-Serialを使用したサンプルはhttps://github.com/koron0902/LPC1549Sample/tree/master/Serial です。  
+Serialを使用したサンプルはhttps://github.com/Cocoas-Lab/LPC1549Sample/tree/master/Serial です。  
 
 ## 関連ファイル  
 Serialに直結したファイルは`Serial.(hpp | cpp)`です。   
