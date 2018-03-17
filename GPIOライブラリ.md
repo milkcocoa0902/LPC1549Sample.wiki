@@ -9,7 +9,7 @@ GPIO関連のファイルは `DigitalIO.(hpp | cpp)` です　。
 GPIOを使用するためにはプロジェクトに `DigitalIO.(hpp | cpp)` を追加し、 `DigitalIO.hpp` をインクルードする必要があります。  
 
 ## ライブラリの使用方法  
-GPIOを使用するには、このライブラリと関係なしに `Chip_SWM_Init()` と `Chip_GPIO_Init(LPC_GPIO)` を実行する必要があります。  
+GPIOを使用するには、このライブラリと関係なしに `Chip_SWM_Init()` と `Chip_GPIO_Init(LPC_GPIO)` を実行する必要があります。 なお、この使用に関しては今後修正される可能性があります。
   
 ### ピンの定義  
 ディジタルピンは次のように宣言します。  
@@ -39,11 +39,10 @@ LPCのGPIOには色々なオプションを指定することができます。�
 `Driver::GPIO::Option::InAct` ... ピンのプルアップ/ダウン機能は使用しません  
 `Driver::GPIO::Option::PullUp` ... ピンのプルアップ機能を使用します  
 `Driver::GPIO::Option::PullDown` ... ピンのプルダウン機能を使用します  
-この他にも指定したい機能を *vector形式* で関数オブジェクトに引き渡します。  
+この他にも指定したい機能を *OR結合* で関数オブジェクトに引き渡します。  
 
 例えば、Switchはプルダウンしておきたいとします。その際には以下のようにします。  
-`Switch({Driver::GPIO::Option::PullDown});`  
-ここで気をつけたいのは、指定する機能が一つだとしてもvector形式にする必要があるということです。  
+`Switch(Driver::GPIO::Option::PullDown);`  
 
 ### Switch Matrixの指定  
 後日記入します。  
@@ -53,7 +52,7 @@ LPCのGPIOには色々なオプションを指定することができます。�
 
 ### 関数オブジェクトの一斉呼び出し  
 これらの関数オブジェクトは以下のように連結して呼び出すことができます。  
-`Switch(Driver::GPIO::Direction::In)({Driver::GPIO::Option::PullDown});`  
+`Switch(Driver::GPIO::Direction::In)(Driver::GPIO::Option::PullDown);`  
 
 ### ピンへの出力  
 ピンへの出力を指定する方法は2通りあります。  
@@ -84,4 +83,31 @@ Switch >> isPushed;
 `LED0.Toggle();`  
 
 ### ピン割り込み  
-後日記入します
+DigitalIOライブラリでは、ピンの状態変化割り込みをサポートします。  
+状態変化割り込みを使用するにはライブラリとは別に`Chip_PININT_Init(LPC_GPIO_PIN_INT);`を実行する必要があります。なお、この使用に関しては今後修正される可能性があります。  
+ピンに対して割り込みを登録するには以下の関数を使用します。  
+`EnableInt(IntCh, IntEdge, CallBack);`  
+
+ここで、`IntEdge`に登録できるのは以下の3種類です。  
+```
+Driver::GPIO::IntEdge::Negative ... 立ち下がりエッジ
+Driver::GPIO::IntEdge::Positive ... 立ち上がりエッジ
+Driver::GPIO::IntEdge::Both ... 両エッジ
+```
+また、使用できるチャンネル(`IntCh`)は0 ~ 7までです。この指定に関しては今後の修正で列挙隊に変更される可能性があります。  
+
+例えば先ほどの`Switch`の立ち下がりで`LED0`の状態を変化させたいとします。そうした場合には以下のように関数が呼び出されます。  
+```
+Switch.EnableInt(0, 
+    Driver::GPIO::IntEdge::Negative, 
+    [&LED0](){
+      LED0.Toggle();
+});
+```
+なお、今回はチャンネル0を使用しています。また、ラムダ式ではなく実行したい関数へのポインタを直接渡すことも可能です。  
+割り込みを登録解除したい場合には以下の関数を実行します。  
+`DisableInt();`  
+
+先ほど`Switch`に登録した割り込みを解除するには  
+`Switch.DisableInt();`  
+となります。
