@@ -8,8 +8,12 @@ GPIOを使用したサンプルはhttps://github.com/Cocoas-Lab/LPC1549Sample/tr
 GPIO関連のファイルは `DigitalIO.(hpp | cpp)` です　。  
 GPIOを使用するためにはプロジェクトに `DigitalIO.(hpp | cpp)` を追加し、 `DigitalIO.hpp` をインクルードする必要があります。  
 
+***
+
 ## ライブラリの使用方法  
-GPIOを使用するには、このライブラリと関係なしに `Chip_SWM_Init()` と `Chip_GPIO_Init(LPC_GPIO)` を実行する必要があります。 なお、この使用に関しては今後修正される可能性があります。
+~~GPIOを使用するには、このライブラリと関係なしに `Chip_SWM_Init()` と `Chip_GPIO_Init(LPC_GPIO)` を実行する必要があります。 なお、この使用に関しては今後修正される可能性があります。~~  
+2018年3月31日現在、本仕様は修正されました。  
+よって、`Driver::GPIO::Digital`の初回インスタンス生成時にこれらの関数が呼び出されます
   
 ### ピンの定義  
 ディジタルピンは次のように宣言します。  
