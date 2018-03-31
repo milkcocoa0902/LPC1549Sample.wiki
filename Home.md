@@ -5,7 +5,7 @@ LPC15xx用のサンプルプロジェクトです。
 
 * [GPIO](GPIOライブラリ)  
 * [Timer](Timerライブラリ)  
-* Serial(UART)  
+* [Serial(UART)](Serialライブラリ)  
 * PWM  
 * ADC  
 
